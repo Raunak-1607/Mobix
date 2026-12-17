@@ -1,3 +1,4 @@
+using Mobix.Mapper;
 using Tier_X_App.BLL;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -8,6 +9,7 @@ builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 builder.Services.AddBusinessLogic(builder.Configuration.GetConnectionString("AppDbContext")!);
+builder.Services.AddAutoMapper(cfg => { }, typeof(MobixMapper).Assembly);
 
 builder.Services.AddDistributedMemoryCache();
 builder.Services.AddSession(options =>
