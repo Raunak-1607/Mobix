@@ -1,0 +1,6 @@
+@Mobix_HostAddress = http://localhost:5274
+
+GET {{Mobix_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
